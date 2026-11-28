@@ -186,6 +186,10 @@ struct MenuView: View {
             // taller than 16 pt down to fit). Disabled like the reading rows above: images
             // don't invert on the selection highlight, so they stay informational — the
             // Charts… item below opens the full window.
+            //
+            // The image is the icon of an empty-titled Label with an explicit
+            // `.titleAndIcon` style because macOS 27 hides menu item images unless the item
+            // opts in; a bare `Image` label (or a Label without the style) leaves a blank row.
             Section("Last 24 Hours") {
                 ForEach(ChartMetric.allCases, id: \.self) { metric in
                     if let image = MenuSparkline.rowImage(
@@ -197,8 +201,11 @@ struct MenuView: View {
                         span: MenuChartsModel.span,
                         maxGap: charts.maxGap
                     ) {
-                        Button {} label: { Image(nsImage: image) }
-                            .disabled(true)
+                        Button {} label: {
+                            Label { Text("") } icon: { Image(nsImage: image) }
+                        }
+                        .labelStyle(.titleAndIcon)
+                        .disabled(true)
                     }
                 }
             }
