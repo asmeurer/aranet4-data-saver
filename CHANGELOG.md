@@ -10,6 +10,12 @@ section (the release workflow extracts that section into the GitHub release note
 
 ## [Unreleased]
 
+## [1.5.3] - 2026-11-27
+### Fixed
+- The "Last 24 Hours" sparkline rows in the menu were blank on macOS 27, which hides menu
+  item images unless the item explicitly opts in. The rows now opt in, so the charts are
+  drawn again.
+
 ## [1.5.2] - 2026-09-30
 ### Changed
 - Dates in the Charts window now include the day of the week: the hover tooltip reads
@@ -123,7 +129,8 @@ section (the release workflow extracts that section into the GitHub release note
   CSV import; display-unit settings (°C/°F, hPa/inHg); a selectable menu-bar reading; and
   launch-at-login.
 
-[Unreleased]: https://github.com/asmeurer/aranet4-data-saver/compare/v1.5.2...HEAD
+[Unreleased]: https://github.com/asmeurer/aranet4-data-saver/compare/v1.5.3...HEAD
+[1.5.3]: https://github.com/asmeurer/aranet4-data-saver/compare/v1.5.2...v1.5.3
 [1.5.2]: https://github.com/asmeurer/aranet4-data-saver/compare/v1.5.1...v1.5.2
 [1.5.1]: https://github.com/asmeurer/aranet4-data-saver/compare/v1.5.0...v1.5.1
 [1.5.0]: https://github.com/asmeurer/aranet4-data-saver/compare/v1.4.0...v1.5.0
